@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MZG Connect — Verified Local Businesses in Muzaffargarh</title>
+<meta name="description" content="Muzaffargarh's physically verified business directory. Discover bakeries, pharmacies, restaurants, boutiques, fabrics, bedding, books & more with exact map pins and direct WhatsApp ordering.">
+<meta name="theme-color" content="#0F5C45">
+<link rel="icon" href="images/brand/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<!-- HERO -->
+<section class="hero" id="home"><div class="container hero-grid">
+  <div>
+    <span class="eyebrow rv" id="hero-eyebrow"></span>
+    <h1 class="rv d1">Muzaffargarh's <span class="hl">trusted</span> local shops, all in one place.</h1>
+    <p class="lead rv d2">Every business is visited in person and verified. Check live timings, inspect exact map locations, browse real products and order straight on WhatsApp — zero commission.</p>
+    <form class="search rv d2" id="hero-search" role="search"><span class="ico-w" style="display:flex"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><input id="hero-q" type="search" placeholder="Search pizza, pharmacy, Quran, bedsheets, cakes, Jhang More…" aria-label="Search"><button class="btn btn-p" type="submit">Search</button></form>
+    <div class="hero-ctas rv d3"><a class="btn btn-y" href="#shops">Explore businesses <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-o" href="#city-map-wrap">View city map</a></div>
+    <div class="stats rv d3">
+      <div class="stat"><b id="stat-shops" data-to="15" data-s="+">0</b><span>Verified shops</span></div>
+      <div class="stat"><b id="stat-prods" data-to="140" data-s="+">0</b><span>Real catalog items</span></div>
+      <div class="stat"><b data-to="0" data-s="%">0</b><span>Commission</span></div>
+    </div>
+  </div>
+  <div class="collage rv d2" id="collage" aria-hidden="true"></div>
+</div></section>
+
+<div class="marq" aria-hidden="true"><div class="marq-w"><div class="marq-t" id="marq"></div></div></div>
+
+<!-- CATEGORIES -->
+<section class="sec" id="categories"><div class="container">
+  <div class="sec-head center rv"><span class="eyebrow">Categories</span><h2>Find exactly what you need</h2><p>From fresh cakes, pizza &amp; pharmacies to jewelry, fabrics, Islamic books &amp; home bedding across Muzaffargarh.</p></div>
+  <div class="cats" id="cats"></div>
+</div></section>
+
+<!-- DIRECTORY & LIVE MAP -->
+<section class="sec alt" id="shops"><div class="container">
+  <div class="sec-head-row rv">
+    <div class="sec-head" style="margin-bottom:0"><span class="eyebrow">Verified businesses</span><h2>Shops you can actually trust</h2><p>Real storefronts, confirmed owners, live timings &amp; verified GPS map pins.</p></div>
+    <button class="btn btn-o btn-sm" id="map-toggle" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg> Hide map</button>
+  </div>
+  <div class="toolbar rv" style="margin-top:1.6rem">
+    <div class="chips" id="chips"></div>
+    <div class="tools">
+      <label class="field"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search shops or area…" aria-label="Search shops"></label>
+      <label class="field"><select id="sort" aria-label="Sort"><option value="top">Top rated</option><option value="rev">Most reviewed</option><option value="az">A – Z</option></select></label>
+      <button class="chip" id="openNow">Open now</button>
+    </div>
+  </div>
+
+  <!-- Interactive Muzaffargarh Map -->
+  <div class="city-map-wrap rv" id="city-map-wrap">
+    <div class="map-bar">
+      <span class="map-title"><svg class="ico" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg> Muzaffargarh Live Shop Map</span>
+      <div class="chips map-areas" id="map-areas"></div>
+    </div>
+    <div class="city-map" id="city-map" role="region" aria-label="Muzaffargarh verified businesses map"></div>
+  </div>
+
+  <div class="count" id="count"></div>
+  <div class="grid" id="shops-grid"></div>
+</div></section>
+
+<!-- PRODUCTS -->
+<section class="sec" id="popular"><div class="container">
+  <div class="sec-head center rv"><span class="eyebrow">Real products</span><h2>Popular picks this week</h2><p>Genuine color-graded photos and honest prices straight from the shops. Tap any image to inspect up close.</p></div>
+  <div class="pgrid" id="pgrid"></div>
+  <div class="center-cta rv"><a class="btn btn-p" href="products.html">View all products <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</div></section>
+
+<!-- ABOUT -->
+<section class="sec alt" id="about"><div class="container about">
+  <div class="about-img rv"><div class="main"><img src="images/brand/sir-mudassir.webp" alt="Sir Mudassir Altaf" loading="lazy"></div><div class="tag2">Sir Mudassir Altaf<small>Founder &amp; Mentor</small></div></div>
+  <div class="rv d1">
+    <span class="eyebrow">About MZG Connect</span>
+    <h2>Built on foot, for the people of Muzaffargarh</h2>
+    <p>A ground-level Digital Muzaffargarh initiative that fixes dead phone numbers, wrong map pins and outdated shop timings. Every listing is visited in person, photographed on-site and confirmed with its real owner.</p>
+    <p>Shopkeepers keep 100% of their earnings, and customers pay authentic prices directly via WhatsApp or call.</p>
+    <div class="quote">“This platform was built under the mentorship and leadership of Sir Mudassir Altaf — our teacher and project manager — whose vision inspired us to step onto the streets and verify every business ourselves.”<b>— Team MZG Connect</b></div>
+    <div class="nums"><div><b id="ab-shops" data-to="15" data-s="+">0</b><span>Verified on foot</span></div><div><b id="ab-prods" data-to="140" data-s="+">0</b><span>Catalog items</span></div><div><b data-to="0" data-s="%">0</b><span>Middleman fee</span></div></div>
+  </div>
+</div></section>
+
+<!-- PROJECT TEAM -->
+<section class="sec" id="team"><div class="container">
+  <div class="sec-head center rv"><span class="eyebrow">Project team</span><h2>The people behind MZG Connect</h2><p>Dedicated local builders, designers, and field verifiers bringing Muzaffargarh's markets online.</p></div>
+  <div class="team-grid" id="team-grid"></div>
+</div></section>
+
+<!-- HOW -->
+<section class="sec dark" id="how"><div class="dots" id="dots"></div><div class="container">
+  <div class="sec-head center rv"><span class="eyebrow">Our verification standard</span><h2>How every shop earns the badge</h2><p>Four checks, done in person, before any shop is published.</p></div>
+  <div class="steps">
+    <div class="step rv"><div class="n">01</div><h3>In-person visit</h3><p>We walk the market and confirm the storefront and GPS location are real and active.</p></div>
+    <div class="step rv d1"><div class="n">02</div><h3>Real photos</h3><p>Genuine photos of shops, signboards and products — no fake or mismatched imagery.</p></div>
+    <div class="step rv d2"><div class="n">03</div><h3>Owner &amp; WhatsApp test</h3><p>Phone and WhatsApp lines tested directly; unconfirmed lines are marked honestly.</p></div>
+    <div class="step rv d3"><div class="n">04</div><h3>Live PKT timings</h3><p>Real-time Pakistan time status so you never reach a closed shutter.</p></div>
+  </div>
+</div></section>
+
+<!-- REVIEWS -->
+<section class="sec alt" id="reviews"><div class="container">
+  <div class="sec-head center rv"><span class="eyebrow">Customer reviews</span><h2>Real words from real customers</h2><p>Only genuine experiences. Anyone can add a review — nobody can edit or delete one.</p></div>
+  <div class="rsum rv rv-z" id="rsum"></div>
+  <div id="tlist"></div>
+  <div class="center-cta" style="margin-top:0"><button class="btn btn-o" id="tmore" hidden>Show more reviews</button></div>
+  <form class="tform rv" id="tform" novalidate>
+    <div><h3>Share your experience</h3><p>Bought something or visited a shop from MZG Connect? Tell others how it went — it takes 30 seconds.</p><div class="lock"><svg class="ico" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Reviews are add-only: once sent, they can’t be edited or removed from the site.</div></div>
+    <div class="tf">
+      <label>Your name *<input id="t-name" maxlength="40" required placeholder="e.g. Ali Raza"></label>
+      <label>Shop (optional)<select id="t-shop"><option value="">General — MZG Connect</option></select></label>
+      <div class="full"><label style="margin-bottom:.3rem">Your rating *</label><div class="spick" id="spick"><input type="radio" name="rate" id="r5" value="5"><label for="r5" title="5 star"><svg class="ico" viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg></label><input type="radio" name="rate" id="r4" value="4"><label for="r4" title="4 star"><svg class="ico" viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg></label><input type="radio" name="rate" id="r3" value="3"><label for="r3" title="3 star"><svg class="ico" viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg></label><input type="radio" name="rate" id="r2" value="2"><label for="r2" title="2 star"><svg class="ico" viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg></label><input type="radio" name="rate" id="r1" value="1"><label for="r1" title="1 star"><svg class="ico" viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg></label></div></div>
+      <label class="full">Your review *<textarea id="t-msg" maxlength="300" required placeholder="What did you like? (10–300 characters)"></textarea><span class="chars" id="t-chars">0 / 300</span></label>
+      <input class="hp" id="t-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn-y btn-block full" type="submit">Post my review</button>
+    </div>
+  </form>
+</div></section>
+
+<!-- LIST BUSINESS -->
+<section class="sec" id="list"><div class="container list-wrap">
+  <div class="rv">
+    <span class="eyebrow">100% free listing</span>
+    <h2 style="font-size:clamp(1.9rem,4vw,2.9rem);margin:1rem 0 .8rem">List your Muzaffargarh business</h2>
+    <p style="color:var(--mute)">Join the verified merchants of Muzaffargarh. Customers discover your shop on our map and message you directly on WhatsApp.</p>
+    <ul class="perks"><li><svg class="ico" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Free in-person verification &amp; GPS pin</li><li><svg class="ico" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Direct WhatsApp &amp; phone inquiries</li><li><svg class="ico" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Permanent 0% commission</li></ul>
+    <a class="btn btn-o" href="https://wa.me/923427883728?text=Hello%20MZG%20Connect,%20I%20want%20to%20list%20my%20business" target="_blank" rel="noopener">Need help? Chat with admin</a>
+  </div>
+  <form class="form rv d1" id="list-form" novalidate>
+    <label>Shop / business name *<input id="f-name" required placeholder="e.g. Al-Madina Bakers"></label>
+    <label>Owner name *<input id="f-owner" required placeholder="Your name"></label>
+    <label>Category *<select id="f-cat" required><option value="">Select…</option></select></label>
+    <label>WhatsApp number *<input id="f-wa" type="tel" required placeholder="03xx-xxxxxxx"></label>
+    <label class="full">Landmark / street *<input id="f-loc" required placeholder="e.g. Near Jhang More / Kameti Chowk"></label>
+    <label class="full">Timings &amp; key services<textarea id="f-more" placeholder="10 AM – 10 PM, medicines, bedding, fast food…"></textarea></label>
+    <button class="btn btn-y btn-block full" type="submit">Send on WhatsApp <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </form>
+</div></section>
+
+<!-- FAQ -->
+<section class="sec alt" id="faq"><div class="container">
+  <div class="sec-head center rv"><span class="eyebrow">FAQ</span><h2>Questions? Answered.</h2></div>
+  <div class="faq" id="faq-list"></div>
+</div></section>
+</main>
+
+<div class="ov" id="ov"></div>
+<aside class="drw" id="drw" aria-label="Shop details" aria-hidden="true"></aside>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="js/data.js"></script>
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/app.js"></script>
+<script src="js/testimonials.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Products Catalog — MZG Connect</title>
+<meta name="description" content="Browse real products from verified Muzaffargarh shops and order directly on WhatsApp.">
+<meta name="theme-color" content="#0F5C45">
+<link rel="icon" href="images/brand/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<section class="phero"><div class="container">
+  <div class="crumb"><a href="index.html">Home</a> / Products</div>
+  <h1>Products catalog</h1><p>Real items, real prices from verified Muzaffargarh shops. Tap an item to select it for inquiry, or tap the zoom button to view full photos and menus.</p>
+</div></section>
+<section class="sec" style="padding-top:2rem"><div class="container">
+  <div class="shop-tabs" id="tabs"></div>
+  <div class="shop-banner" id="shop-banner" hidden></div>
+  <div class="toolbar" style="margin-top:.6rem">
+    <div class="chips" id="chips"></div>
+    <div class="tools">
+      <label class="field"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search products…" aria-label="Search products"></label>
+      <label class="field"><select id="sort" aria-label="Sort"><option value="def">Featured</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select></label>
+    </div>
+  </div>
+  <div class="count" id="count"></div>
+  <div class="pgrid" id="pgrid"></div>
+  <div class="center-cta"><button class="btn btn-o" id="more" hidden>Load more</button></div>
+</div></section>
+</main>
+<div class="cart" id="cart"><span><b id="cn">0</b> selected · <span id="cs"></span></span><a class="btn btn-y btn-sm" id="csend" target="_blank" rel="noopener" href="#">Send inquiry</a><button class="link" id="cclr">Clear</button></div>
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script src="js/products.js"></script>
+</body>
+</html>
